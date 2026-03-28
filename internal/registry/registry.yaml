@@ -1,0 +1,95 @@
+apps:
+  cert-manager:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: cert-manager
+    helm:
+      repoURL: https://charts.jetstack.io
+      chart: cert-manager
+
+  argocd:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: argocd
+    helm:
+      repoURL: https://argoproj.github.io/argo-helm
+      chart: argo-cd
+    manifest:
+      url: https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
+  argocd-image-updater:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: argocd
+    helm:
+      repoURL: https://argoproj.github.io/argo-helm
+      chart: argocd-image-updater
+    manifest:
+      url: https://raw.githubusercontent.com/argoproj-labs/argocd-image-updater/stable/manifests/install.yaml
+
+  external-secrets:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: external-secrets
+    helm:
+      repoURL: https://charts.external-secrets.io
+      chart: external-secrets
+
+  opentelemetry-operator:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: opentelemetry
+    helm:
+      repoURL: https://open-telemetry.github.io/opentelemetry-helm-charts
+      chart: opentelemetry-operator
+    manifest:
+      url: https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml
+
+  kyverno:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: kyverno
+    helm:
+      repoURL: https://kyverno.github.io/kyverno/
+      chart: kyverno
+    manifest:
+      url: https://github.com/kyverno/kyverno/releases/download/v1.16.2/install.yaml
+
+  velero:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: velero
+    helm:
+      repoURL: https://vmware-tanzu.github.io/helm-charts
+      chart: velero
+
+  cloudnativepg:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: cnpg
+    helm:
+      repoURL: https://cloudnative-pg.github.io/charts
+      chart: cloudnative-pg
+    manifest:
+      url: https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.28/releases/cnpg-1.28.1.yaml
+
+  kubecost:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: kubecost
+    helm:
+      repoURL: https://kubecost.github.io/kubecost/
+      chart: kubecost
+    manifest: 
+      url: https://raw.githubusercontent.com/kubecost/cost-analyzer-helm-chart/develop/kubecost.yaml
+
+  reloader:
+    enabledByDefault: false
+    defaultMethod: helm
+    defaultNamespace: reloader
+    helm:
+      repoURL: https://stakater.github.io/stakater-charts
+      chart: reloader
+    manifest:
+      url: https://raw.githubusercontent.com/stakater/Reloader/master/deployments/kubernetes/reloader.yaml
+
