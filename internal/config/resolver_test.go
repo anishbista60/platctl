@@ -233,7 +233,9 @@ func TestResolveApps_CRDsShortcutAllowsMoreSpecificOverrides(t *testing.T) {
 	}
 }
 
-func TestResolveApps_RejectsCRDsShortcutForManifestApps(t *testing.T) {
+func TestResolveApps_IgnoresCRDsShortcutForManifestApps(t *testing.T) {
+	// crds: true is silently ignored for manifest installs — CRDs are bundled
+	// in the manifest and there is no helm flag to set.
 	reg := &registry.Registry{
 		Apps: map[string]registry.AppDefinition{
 			"gateway-api": {
@@ -255,10 +257,15 @@ func TestResolveApps_RejectsCRDsShortcutForManifestApps(t *testing.T) {
 		},
 	}
 
-	if _, err := ResolveApps(reg, cfg, ResolveOptions{
+	apps, err := ResolveApps(reg, cfg, ResolveOptions{
 		Selected: []string{"gateway-api"},
-	}); err == nil {
-		t.Fatalf("ResolveApps() error = nil, want error")
+	})
+	if err != nil {
+		t.Fatalf("ResolveApps() unexpected error: %v", err)
+	}
+	// crds flag must NOT appear in SetOverrides for a manifest install
+	if _, ok := apps[0].SetOverrides["crds.enabled"]; ok {
+		t.Fatalf("SetOverrides should not contain crds.enabled for manifest method")
 	}
 }
 

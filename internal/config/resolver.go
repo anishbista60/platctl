@@ -115,9 +115,8 @@ func ResolveApps(reg *registry.Registry, cfg *PlatformConfig, opt ResolveOptions
 			ns = strings.TrimSpace(*opt.Overrides.Namespace)
 		}
 
-		if appSpec.CRDs != nil && method != "helm" {
-			return nil, fmt.Errorf("app %q: crds field is only valid with helm method", id)
-		}
+		// crds field is only meaningful for helm installs; silently ignore it for
+		// manifest installs since the manifest already bundles CRDs.
 
 		values := map[string]any{}
 		mergeValues(values, def.DefaultHelmValues)
@@ -130,7 +129,7 @@ func ResolveApps(reg *registry.Registry, cfg *PlatformConfig, opt ResolveOptions
 		}
 
 		setOverrides := map[string]any{}
-		if appSpec.CRDs != nil {
+		if appSpec.CRDs != nil && method == "helm" {
 			setOverrides[crdHelmFlag] = *appSpec.CRDs
 		}
 		mergeValues(setOverrides, appSpec.Set)
