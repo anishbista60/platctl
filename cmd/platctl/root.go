@@ -31,7 +31,7 @@ func newRootCmd() *cobra.Command {
 	cmd.PersistentFlags().BoolVar(&opts.dryRun, "dry-run", false, "Print actions without executing")
 	cmd.PersistentFlags().BoolVar(&opts.debug, "debug", false, "Enable verbose logging")
 
-	cmd.AddCommand(newInstallCmd(opts), newListCmd(opts))
+	cmd.AddCommand(newInstallCmd(opts), newListCmd(opts), newGenerateCmd(opts))
 	// Placeholders for later implementation.
 	cmd.AddCommand(newUpgradeCmd(opts), newUninstallCmd(opts))
 

@@ -1,15 +1,23 @@
 apps:
   cert-manager:
+    description: "X.509 certificate management for Kubernetes"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: v1.17.2
     defaultNamespace: cert-manager
     helm:
       repoURL: https://charts.jetstack.io
       chart: cert-manager
+      # CRDs are NOT installed by default; users must set crds.enabled=true
+      crdHelmFlag: crds.enabled
+    manifest:
+      url: https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml
 
   argocd:
+    description: "Declarative GitOps CD for Kubernetes"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "7.8.26"
     defaultNamespace: argocd
     helm:
       repoURL: https://argoproj.github.io/argo-helm
@@ -18,8 +26,10 @@ apps:
       url: https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 
   argocd-image-updater:
+    description: "Automatic container image updates for Argo CD"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "0.11.3"
     defaultNamespace: argocd
     helm:
       repoURL: https://argoproj.github.io/argo-helm
@@ -28,16 +38,21 @@ apps:
       url: https://raw.githubusercontent.com/argoproj-labs/argocd-image-updater/stable/manifests/install.yaml
 
   external-secrets:
+    description: "Sync Kubernetes secrets from external secret stores"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "0.14.4"
     defaultNamespace: external-secrets
     helm:
       repoURL: https://charts.external-secrets.io
       chart: external-secrets
+      # installCRDs defaults to true in this chart; no explicit flag needed unless disabling
 
   opentelemetry-operator:
+    description: "Kubernetes operator for OpenTelemetry"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "0.87.0"
     defaultNamespace: opentelemetry
     helm:
       repoURL: https://open-telemetry.github.io/opentelemetry-helm-charts
@@ -46,50 +61,57 @@ apps:
       url: https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml
 
   kyverno:
+    description: "Kubernetes-native policy engine"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "3.3.7"
     defaultNamespace: kyverno
     helm:
       repoURL: https://kyverno.github.io/kyverno/
       chart: kyverno
     manifest:
-      url: https://github.com/kyverno/kyverno/releases/download/v1.16.2/install.yaml
+      url: https://github.com/kyverno/kyverno/releases/latest/download/install.yaml
 
   velero:
+    description: "Backup and restore for Kubernetes cluster resources and PVs"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "9.0.0"
     defaultNamespace: velero
     helm:
       repoURL: https://vmware-tanzu.github.io/helm-charts
       chart: velero
 
   cloudnativepg:
+    description: "PostgreSQL operator for Kubernetes"
     enabledByDefault: false
     defaultMethod: helm
-    defaultNamespace: cnpg
+    defaultVersion: "0.23.2"
+    defaultNamespace: cnpg-system
     helm:
       repoURL: https://cloudnative-pg.github.io/charts
       chart: cloudnative-pg
     manifest:
-      url: https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.28/releases/cnpg-1.28.1.yaml
+      url: https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/main/releases/cnpg-latest.yaml
 
   kubecost:
+    description: "Kubernetes cost monitoring and optimization"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "2.6.0"
     defaultNamespace: kubecost
     helm:
-      repoURL: https://kubecost.github.io/kubecost/
-      chart: kubecost
-    manifest: 
-      url: https://raw.githubusercontent.com/kubecost/cost-analyzer-helm-chart/develop/kubecost.yaml
+      repoURL: https://kubecost.github.io/cost-analyzer/
+      chart: cost-analyzer
 
   reloader:
+    description: "Rolling restart on ConfigMap/Secret changes"
     enabledByDefault: false
     defaultMethod: helm
+    defaultVersion: "1.2.0"
     defaultNamespace: reloader
     helm:
       repoURL: https://stakater.github.io/stakater-charts
       chart: reloader
     manifest:
       url: https://raw.githubusercontent.com/stakater/Reloader/master/deployments/kubernetes/reloader.yaml
-

@@ -116,21 +116,27 @@ func ResolveApps(reg *registry.Registry, cfg *PlatformConfig, opt ResolveOptions
 		}
 
 		if appSpec.CRDs != nil && method != "helm" {
-			return nil, fmt.Errorf("app %q uses crds only with helm method", id)
+			return nil, fmt.Errorf("app %q: crds field is only valid with helm method", id)
 		}
 
 		values := map[string]any{}
 		mergeValues(values, def.DefaultHelmValues)
 		mergeValues(values, appSpec.Values)
 
+		// Determine the helm flag key for CRD installation (registry default or fallback).
+		crdHelmFlag := "crds.enabled"
+		if def.Helm != nil && strings.TrimSpace(def.Helm.CRDHelmFlag) != "" {
+			crdHelmFlag = strings.TrimSpace(def.Helm.CRDHelmFlag)
+		}
+
 		setOverrides := map[string]any{}
 		if appSpec.CRDs != nil {
-			setOverrides["crds.enabled"] = *appSpec.CRDs
+			setOverrides[crdHelmFlag] = *appSpec.CRDs
 		}
 		mergeValues(setOverrides, appSpec.Set)
 		mergeValues(setOverrides, opt.Overrides.ExtraSet)
 
-		resolved[id] = ResolvedApp{
+		ra := ResolvedApp{
 			ID:           id,
 			Enabled:      true,
 			Method:       method,
@@ -138,12 +144,6 @@ func ResolveApps(reg *registry.Registry, cfg *PlatformConfig, opt ResolveOptions
 			Namespace:    ns,
 			Values:       values,
 			SetOverrides: setOverrides,
-
-			HelmRepoURL:       "",
-			HelmChart:         "",
-			HelmRelease:       "",
-			ManifestURL:       "",
-			ManifestNamespace: "",
 		}
 
 		// Populate install source details from registry.
@@ -152,20 +152,19 @@ func ResolveApps(reg *registry.Registry, cfg *PlatformConfig, opt ResolveOptions
 			if release == "" {
 				release = id
 			}
-			res := resolved[id]
-			res.HelmRepoURL = def.Helm.RepoURL
-			res.HelmChart = def.Helm.Chart
-			res.HelmRelease = release
-			resolved[id] = res
+			ra.HelmRepoURL = def.Helm.RepoURL
+			ra.HelmChart = def.Helm.Chart
+			ra.HelmRelease = release
+			ra.CRDHelmFlag = crdHelmFlag
 		}
 		if def.Manifest != nil {
-			res := resolved[id]
-			res.ManifestURL = def.Manifest.URL
+			ra.ManifestURL = def.Manifest.URL
 			if strings.TrimSpace(def.Manifest.Namespace) != "" {
-				res.ManifestNamespace = strings.TrimSpace(def.Manifest.Namespace)
+				ra.ManifestNamespace = strings.TrimSpace(def.Manifest.Namespace)
 			}
-			resolved[id] = res
 		}
+
+		resolved[id] = ra
 	}
 
 	ids := make([]string, 0, len(resolved))
@@ -266,13 +265,3 @@ func cloneValue(v any) any {
 	}
 }
 
-func cloneSetOverrideMap(src map[string]any) map[string]any {
-	if len(src) == 0 {
-		return map[string]any{}
-	}
-	out := make(map[string]any, len(src))
-	for k, v := range src {
-		out[k] = cloneValue(v)
-	}
-	return out
-}

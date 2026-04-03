@@ -28,9 +28,13 @@ type AppDefinition struct {
 }
 
 type HelmSource struct {
-	RepoURL string `yaml:"repoURL,omitempty"`
-	Chart   string `yaml:"chart,omitempty"`
-	Release string `yaml:"release,omitempty"`
+	RepoURL    string `yaml:"repoURL,omitempty"`
+	Chart      string `yaml:"chart,omitempty"`
+	Release    string `yaml:"release,omitempty"`
+	// CRDHelmFlag is the helm --set key used to enable CRD installation for this chart.
+	// Defaults to "crds.enabled" when empty. Only relevant for apps where CRDs are not
+	// installed by default and the user must opt in (e.g. cert-manager).
+	CRDHelmFlag string `yaml:"crdHelmFlag,omitempty"`
 }
 
 type ManifestSource struct {

@@ -27,10 +27,14 @@ type ResolvedApp struct {
 	Namespace    string
 	Values       map[string]any
 	SetOverrides map[string]any
+
 	// Helm install sources
 	HelmRepoURL string
 	HelmChart   string
 	HelmRelease string
+	// CRDHelmFlag is the helm --set key used to enable CRD installation.
+	// Populated from the registry; defaults to "crds.enabled".
+	CRDHelmFlag string
 
 	// Manifest install source
 	ManifestURL       string
