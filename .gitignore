@@ -1,3 +1,4 @@
-platctl
-platctl-bin
+# Built binaries (root-level only — does not affect cmd/platctl/ source directory)
+/platctl
+/platctl-bin
 .gocache/

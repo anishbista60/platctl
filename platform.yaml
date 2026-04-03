@@ -1,5 +1,19 @@
 apiVersion: platctl/v1alpha1
 
+# ArgoCD Application generation settings.
+# When repoURL is set, running `platctl generate --all --config platform.yaml`
+# will automatically emit ArgoCD Application manifests alongside kustomization files.
+argocd:
+  repoURL: https://github.com/your-org/your-platform-repo
+  targetRevision: HEAD
+  destinationServer: https://kubernetes.default.svc
+  project: default
+  namespace: argocd
+  syncPolicy:
+    automated: true
+    prune: true
+    selfHeal: true
+
 apps:
   # Needs `crds: true` for Helm installs; cert-manager does not install CRDs by default.
   cert-manager:
