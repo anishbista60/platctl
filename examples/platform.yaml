@@ -18,7 +18,7 @@ apps:
   # Needs crds: true for Helm installs; cert-manager does not install CRDs by default.
   cert-manager:
     enabled: true
-    method: manifest
+    method: helm
     namespace: cert-manager
     crds: true
 
@@ -28,7 +28,7 @@ apps:
     namespace: argocd
 
   argocd-image-updater:
-    enabled: true
+    enabled: 
     method: helm
     namespace: argocd
 
@@ -48,14 +48,14 @@ apps:
     namespace: kyverno
 
   velero:
-    enabled: false
-    method: manifest
+    enabled: true
+    method: helm 
     namespace: velero
 
   cloudnativepg:
     enabled: true
     method: manifest
-    namespace: cnpg
+    namespace: cnpg-system
 
   kubecost:
     enabled: true

@@ -24,14 +24,46 @@ func (k *KubectlManifestInstaller) Install(ctx context.Context, app config.Resol
 		return fmt.Errorf("manifest app %q missing manifest URL in registry/config", app.ID)
 	}
 
-	args := []string{}
+	globalArgs := []string{}
 	if k.opts.Kubeconfig != "" {
-		args = append(args, "--kubeconfig", k.opts.Kubeconfig)
+		globalArgs = append(globalArgs, "--kubeconfig", k.opts.Kubeconfig)
 	}
 	if k.opts.Context != "" {
-		args = append(args, "--context", k.opts.Context)
+		globalArgs = append(globalArgs, "--context", k.opts.Context)
 	}
-	args = append(args, "apply", "--server-side", "--force-conflicts")
+
+	// Ensure the target namespace exists before applying the manifest.
+	if app.Namespace != "" {
+		nsArgs := append(globalArgs, "create", "namespace", app.Namespace, "--dry-run=client", "-o", "yaml")
+		if k.opts.DryRun {
+			fmt.Printf("[dry-run] kubectl %v | kubectl apply -f -\n", nsArgs)
+		} else {
+			nsCmd := exec.CommandContext(ctx, "kubectl", nsArgs...)
+			applyNsCmd := exec.CommandContext(ctx, "kubectl", append(globalArgs, "apply", "-f", "-")...)
+			pipe, err := nsCmd.StdoutPipe()
+			if err != nil {
+				return fmt.Errorf("create namespace pipe for %q: %w", app.ID, err)
+			}
+			applyNsCmd.Stdin = pipe
+			var nsOut bytes.Buffer
+			applyNsCmd.Stderr = &nsOut
+			if err := nsCmd.Start(); err != nil {
+				return fmt.Errorf("create namespace for %q: %w", app.ID, err)
+			}
+			if err := applyNsCmd.Start(); err != nil {
+				return fmt.Errorf("apply namespace for %q: %w", app.ID, err)
+			}
+			_ = nsCmd.Wait()
+			if err := applyNsCmd.Wait(); err != nil {
+				return fmt.Errorf("apply namespace for %q: %w: %s", app.ID, err, strings.TrimSpace(nsOut.String()))
+			}
+		}
+	}
+
+	args := append(globalArgs, "apply", "--server-side", "--force-conflicts")
+	if app.Namespace != "" {
+		args = append(args, "-n", app.Namespace)
+	}
 	args = append(args, "-f", app.ManifestURL)
 
 	if k.opts.DryRun {
@@ -69,15 +101,19 @@ func (k *KubectlManifestInstaller) Uninstall(ctx context.Context, app config.Res
 		return fmt.Errorf("manifest app %q missing manifest URL in registry/config", app.ID)
 	}
 
-	args := []string{}
+	globalArgs := []string{}
 	if k.opts.Kubeconfig != "" {
-		args = append(args, "--kubeconfig", k.opts.Kubeconfig)
+		globalArgs = append(globalArgs, "--kubeconfig", k.opts.Kubeconfig)
 	}
 	if k.opts.Context != "" {
-		args = append(args, "--context", k.opts.Context)
+		globalArgs = append(globalArgs, "--context", k.opts.Context)
 	}
-	args = append(args, "delete")
-	args = append(args, "--ignore-not-found", "-f", app.ManifestURL)
+
+	args := append(globalArgs, "delete", "--ignore-not-found")
+	if app.Namespace != "" {
+		args = append(args, "-n", app.Namespace)
+	}
+	args = append(args, "-f", app.ManifestURL)
 
 	if k.opts.DryRun {
 		fmt.Printf("[dry-run] kubectl %v\n", args)
