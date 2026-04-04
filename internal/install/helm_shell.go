@@ -57,6 +57,9 @@ func (h *HelmShellInstaller) Install(ctx context.Context, app config.ResolvedApp
 	if app.Version != "" {
 		upgrade = append(upgrade, "--version", app.Version)
 	}
+	if app.SkipSchemaValidation {
+		upgrade = append(upgrade, "--skip-schema-validation")
+	}
 
 	valuesPath, cleanup, err := writeHelmValuesFile(app)
 	if err != nil {

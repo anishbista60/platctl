@@ -13,6 +13,7 @@ apps:
     manifest:
       url: https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml
 
+
   argocd:
     description: "Declarative GitOps CD for Kubernetes"
     enabledByDefault: false
@@ -54,9 +55,14 @@ apps:
     defaultMethod: helm
     defaultVersion: "0.87.0"
     defaultNamespace: opentelemetry
+    defaultHelmValues:
+      manager:
+        collectorImage:
+          repository: "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector"
     helm:
       repoURL: https://open-telemetry.github.io/opentelemetry-helm-charts
       chart: opentelemetry-operator
+      skipSchemaValidation: true  # chart's values.schema.json has a malformed 'examples' field (string instead of array)
     manifest:
       url: https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml
 
@@ -86,13 +92,13 @@ apps:
     description: "PostgreSQL operator for Kubernetes"
     enabledByDefault: false
     defaultMethod: helm
-    defaultVersion: "0.23.2"
+    defaultVersion: "1.29.0"
     defaultNamespace: cnpg-system
     helm:
       repoURL: https://cloudnative-pg.github.io/charts
       chart: cloudnative-pg
     manifest:
-      url: https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/main/releases/cnpg-latest.yaml
+      url: https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.29/releases/cnpg-1.29.0.yaml
 
   kubecost:
     description: "Kubernetes cost monitoring and optimization"

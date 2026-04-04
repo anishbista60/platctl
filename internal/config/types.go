@@ -59,7 +59,8 @@ type ResolvedApp struct {
 	HelmRelease string
 	// CRDHelmFlag is the helm --set key used to enable CRD installation.
 	// Populated from the registry; defaults to "crds.enabled".
-	CRDHelmFlag string
+	CRDHelmFlag          string
+	SkipSchemaValidation bool
 
 	// Manifest install source
 	ManifestURL       string

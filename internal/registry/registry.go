@@ -35,6 +35,9 @@ type HelmSource struct {
 	// Defaults to "crds.enabled" when empty. Only relevant for apps where CRDs are not
 	// installed by default and the user must opt in (e.g. cert-manager).
 	CRDHelmFlag string `yaml:"crdHelmFlag,omitempty"`
+	// SkipSchemaValidation disables OpenAPI/JSON-schema validation during helm install.
+	// Use when the chart ships a malformed values.schema.json.
+	SkipSchemaValidation bool `yaml:"skipSchemaValidation,omitempty"`
 }
 
 type ManifestSource struct {

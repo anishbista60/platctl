@@ -24,11 +24,6 @@ func (k *KubectlManifestInstaller) Install(ctx context.Context, app config.Resol
 		return fmt.Errorf("manifest app %q missing manifest URL in registry/config", app.ID)
 	}
 
-	ns := app.ManifestNamespace
-	if ns == "" {
-		ns = app.Namespace
-	}
-
 	args := []string{}
 	if k.opts.Kubeconfig != "" {
 		args = append(args, "--kubeconfig", k.opts.Kubeconfig)
@@ -36,10 +31,7 @@ func (k *KubectlManifestInstaller) Install(ctx context.Context, app config.Resol
 	if k.opts.Context != "" {
 		args = append(args, "--context", k.opts.Context)
 	}
-	args = append(args, "apply")
-	if ns != "" {
-		args = append(args, "--namespace", ns)
-	}
+	args = append(args, "apply", "--server-side", "--force-conflicts")
 	args = append(args, "-f", app.ManifestURL)
 
 	if k.opts.DryRun {
@@ -77,11 +69,6 @@ func (k *KubectlManifestInstaller) Uninstall(ctx context.Context, app config.Res
 		return fmt.Errorf("manifest app %q missing manifest URL in registry/config", app.ID)
 	}
 
-	ns := app.ManifestNamespace
-	if ns == "" {
-		ns = app.Namespace
-	}
-
 	args := []string{}
 	if k.opts.Kubeconfig != "" {
 		args = append(args, "--kubeconfig", k.opts.Kubeconfig)
@@ -90,9 +77,6 @@ func (k *KubectlManifestInstaller) Uninstall(ctx context.Context, app config.Res
 		args = append(args, "--context", k.opts.Context)
 	}
 	args = append(args, "delete")
-	if ns != "" {
-		args = append(args, "--namespace", ns)
-	}
 	args = append(args, "--ignore-not-found", "-f", app.ManifestURL)
 
 	if k.opts.DryRun {

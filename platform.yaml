@@ -17,15 +17,15 @@ argocd:
 apps:
   # Needs `crds: true` for Helm installs; cert-manager does not install CRDs by default.
   cert-manager:
-    enabled: false
-    method: helm
+    enabled: true
+    method: manifest
     namespace: cert-manager
     crds: true
 
   # CRDs are installed by the chart by default; no `crds` field needed.
   argocd:
     enabled: true
-    method: helm
+    method: manifest
     namespace: argocd
 
   # No CRD toggle needed here for normal installs.
@@ -55,13 +55,13 @@ apps:
   # Chart installs its CRDs as part of the release; no `crds` field needed.
   velero:
     enabled: false
-    method: helm
+    method: manifest
     namespace: velero
 
   # Operator chart includes CRDs; no `crds` field needed.
   cloudnativepg:
     enabled: true
-    method: helm
+    method: manifest
     namespace: cnpg
 
   # No CRD field needed for this chart.

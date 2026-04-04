@@ -159,20 +159,20 @@ apps:
 
 The embedded registry (`internal/registry/registry.yaml`) defines all supported apps and their defaults.
 
-| App | Default Version | CRDs |
-|---|---|---|
-| `cert-manager` | v1.17.2 | opt-in (`crds: true` required) |
-| `argocd` | 7.8.26 | bundled |
-| `argocd-image-updater` | 0.11.3 | none |
-| `external-secrets` | 0.14.4 | bundled |
-| `opentelemetry-operator` | 0.87.0 | bundled |
-| `kyverno` | 3.3.7 | bundled |
-| `velero` | 9.0.0 | bundled |
-| `cloudnativepg` | 0.23.2 | bundled |
-| `kubecost` | 2.6.0 | none |
-| `reloader` | 1.2.0 | none |
+| App | Default Version | CRDs | Manifest Install |
+|---|---|---|---|
+| `cert-manager` | v1.17.2 | opt-in (`crds: true` required) | yes |
+| `argocd` | 7.8.26 | bundled | yes |
+| `argocd-image-updater` | 0.11.3 | none | yes |
+| `external-secrets` | 0.14.4 | bundled | **no** |
+| `opentelemetry-operator` | 0.87.0 | bundled | yes |
+| `kyverno` | 3.3.7 | bundled | yes |
+| `velero` | 9.0.0 | bundled | **no** |
+| `cloudnativepg` | 0.23.2 | bundled | yes |
+| `kubecost` | 2.6.0 | none | **no** |
+| `reloader` | 1.2.0 | none | yes |
 
-All apps default to `helm` install. Apps with both `helm` and `manifest` entries in the registry support both methods — choose per-app in `platform.yaml`.
+All apps default to `helm` install. Apps marked **no** in the _Manifest Install_ column only support `method: helm` — using `method: manifest` for these apps will return an error. Choose the install method per-app in `platform.yaml`.
 
 ---
 

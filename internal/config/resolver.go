@@ -155,6 +155,7 @@ func ResolveApps(reg *registry.Registry, cfg *PlatformConfig, opt ResolveOptions
 			ra.HelmChart = def.Helm.Chart
 			ra.HelmRelease = release
 			ra.CRDHelmFlag = crdHelmFlag
+			ra.SkipSchemaValidation = def.Helm.SkipSchemaValidation
 		}
 		if def.Manifest != nil {
 			ra.ManifestURL = def.Manifest.URL
