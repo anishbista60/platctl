@@ -15,26 +15,23 @@ argocd:
     selfHeal: true
 
 apps:
-  # Needs `crds: true` for Helm installs; cert-manager does not install CRDs by default.
+  # Needs crds: true for Helm installs; cert-manager does not install CRDs by default.
   cert-manager:
     enabled: true
     method: manifest
     namespace: cert-manager
     crds: true
 
-  # CRDs are installed by the chart by default; no `crds` field needed.
   argocd:
     enabled: true
     method: manifest
     namespace: argocd
 
-  # No CRD toggle needed here for normal installs.
   argocd-image-updater:
     enabled: true
     method: helm
     namespace: argocd
 
-  # CRDs are installed by default; `installCRDs` exists upstream, but no extra field is needed here.
   external-secrets:
     enabled: true
     method: helm
@@ -45,31 +42,26 @@ apps:
     method: helm
     namespace: opentelemetry
 
-  # CRDs install by default upstream; no `crds` field needed.
   kyverno:
     enabled: true
     method: helm
     namespace: kyverno
 
-  # Chart installs its CRDs as part of the release; no `crds` field needed.
   velero:
     enabled: false
     method: manifest
     namespace: velero
 
-  # Operator chart includes CRDs; no `crds` field needed.
   cloudnativepg:
     enabled: true
     method: manifest
     namespace: cnpg
 
-  # No CRD field needed for this chart.
   kubecost:
     enabled: true
     method: helm
     namespace: kubecost
 
-  # No CRD field needed for this chart.
   reloader:
     enabled: true
     method: helm
