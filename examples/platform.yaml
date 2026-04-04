@@ -40,7 +40,6 @@ apps:
     method: helm
     namespace: external-secrets
 
-  # Do not add `crds` here; this chart does not support the same CRD flag pattern.
   opentelemetry-operator:
     enabled: true
     method: helm

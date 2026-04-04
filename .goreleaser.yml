@@ -50,9 +50,6 @@ changelog:
       - Merge branch
 
 release:
-  github:
-    owner: anishbista60
-    name: platctl
   draft: false
   prerelease: auto
   name_template: "{{.ProjectName}} v{{.Version}}"

@@ -8,7 +8,7 @@ Kubernetes platform installer and GitOps manifest generator. Manages a curated r
 go build -o platctl ./cmd/platctl
 ```
 
-Binary releases are attached to [GitHub Releases](https://github.com/anishbista/platctl/releases) (Linux, macOS, Windows — amd64 + arm64).
+Binary releases are attached to [GitHub Releases](https://github.com/anishbista60/platctl/releases) (Linux, macOS, Windows — amd64 + arm64).
 
 ---
 
@@ -19,10 +19,10 @@ Binary releases are attached to [GitHub Releases](https://github.com/anishbista/
 Installs apps directly into a Kubernetes cluster.
 
 ```bash
-platctl install argocd --config platform.yaml
-platctl install cert-manager --version v1.17.2 --config platform.yaml
+platctl install argocd --config examples/platform.yaml
+platctl install cert-manager --version v1.17.2 --config examples/platform.yaml
 platctl install argocd --method manifest
-platctl install --all --config platform.yaml --dry-run
+platctl install --all --config examples/platform.yaml --dry-run
 ```
 
 | Flag | Description |
@@ -55,9 +55,9 @@ Generates Kustomize `kustomization.yaml` files under `platform/<app>/{dev,prod}/
 If `platform.yaml` has an `argocd.repoURL`, also generates Argo CD `Application` manifests automatically — no extra flags needed.
 
 ```bash
-platctl generate --all --config platform.yaml
-platctl generate argocd kyverno --config platform.yaml
-platctl generate --all --config platform.yaml --dry-run
+platctl generate --all --config examples/platform.yaml
+platctl generate argocd kyverno --config examples/platform.yaml
+platctl generate --all --config examples/platform.yaml --dry-run
 platctl generate --all --output-dir gitops/platform
 ```
 
@@ -90,20 +90,22 @@ platform/
 ### `uninstall`
 
 ```bash
-platctl uninstall argocd --config platform.yaml
-platctl uninstall --all --config platform.yaml --dry-run
+platctl uninstall argocd --config examples/platform.yaml
+platctl uninstall --all --config examples/platform.yaml --dry-run
 ```
 
 ### `list`
 
 ```bash
-platctl list --config platform.yaml
+platctl list --config examples/platform.yaml
 platctl list --enabled-only
 ```
 
 ---
 
-## Configuration (`platform.yaml`)
+## Configuration
+
+An example config lives at [`examples/platform.yaml`](examples/platform.yaml).
 
 ```yaml
 apiVersion: platctl/v1alpha1
